@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carros Brasil</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* HEADER */
+
+header{
+background:#111;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+nav{
+background:#222;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* CONTEÚDO */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+.car{
+border:1px solid #ddd;
+padding:20px;
+margin-bottom:20px;
+border-radius:8px;
+}
+
+/* FORMULÁRIO */
+
+form{
+background:#f4f4f4;
+padding:25px;
+border-radius:8px;
+margin-top:30px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#e60023;
+color:white;
+border:none;
+padding:12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c4001e;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* ===== BALÃO (MODAL) ===== */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+width:80%;
+max-width:700px;
+max-height:80%;
+overflow:auto;
+border-radius:10px;
+}
+
+.modal-content h2{
+margin-top:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table, th, td{
+border:1px solid #ccc;
+}
+
+th, td{
+padding:8px;
+}
+
+.accept{
+margin-top:20px;
+background:green;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+
+</style>
+
+<script>
+
+function abrirPolitica(){
+document.getElementById("modal").style.display="flex";
+}
+
+function fecharPolitica(){
+document.getElementById("modal").style.display="none";
+}
+
+function aceitarPolitica(){
+
+document.getElementById("aceito").checked=true;
+
+alert("Política aceita!");
+
+fecharPolitica();
+
+}
+
+function validarFormulario(){
+
+let check=document.getElementById("aceito");
+
+if(!check.checked){
+
+alert("Você precisa aceitar a Política de Privacidade.");
+
+return false;
+
+}
+
+alert("Formulário enviado com sucesso!");
+
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🚗 Carros Brasil</h1>
+<p>Notícias do mundo automotivo</p>
+
+</header>
+
+<nav>
+
+<a href="#">Início</a>
+<a href="#">Carros</a>
+<a href="#">Contato</a>
+
+</nav>
+
+<div class="container">
+
+<div class="car">
+<h2>Ferrari</h2>
+<p>Marca italiana famosa por seus supercarros de alto desempenho.</p>
+</div>
+
+<div class="car">
+<h2>Lamborghini</h2>
+<p>Conhecida por carros esportivos extremamente rápidos.</p>
+</div>
+
+<div class="car">
+<h2>Porsche</h2>
+<p>Marca alemã conhecida por luxo e performance.</p>
+</div>
+
+<h2>Contato</h2>
+
+<form onsubmit="return validarFormulario()">
+
+<label>Nome</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Telefone</label>
+<input type="tel">
+
+<label>Mensagem</label>
+<textarea rows="4"></textarea>
+
+<br>
+
+<input type="checkbox" id="aceito">
+
+<label>
+Li e aceito a 
+<a href="#" onclick="abrirPolitica()">Política de Privacidade</a>
+</label>
+
+<br><br>
+
+<button type="submit">Enviar</button>
+
+</form>
+
+</div>
+
+<footer>
+
+<p>© 2026 Carros Brasil</p>
+
+<p>
+<a href="#" onclick="abrirPolitica()" style="color:#ff3c3c;">
+Política de Privacidade
+</a>
+</p>
+
+</footer>
+
+<!-- BALÃO DA POLÍTICA -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="fecharPolitica()">✖</span>
+
+<h1>Política de Privacidade</h1>
+
+<h2>Introdução</h2>
+<p>
+Este site coleta alguns dados para melhorar a experiência do usuário,
+seguindo a Lei Geral de Proteção de Dados (LGPD).
+</p>
+
+<h2>Dados Coletados</h2>
+
+<table>
+
+<tr>
+<th>Tipo de dado</th>
+<th>Obrigatório</th>
+<th>Finalidade</th>
+<th>Armazenamento</th>
+</tr>
+
+<tr>
+<td>Nome</td>
+<td>Sim</td>
+<td>Identificação</td>
+<td>Banco de dados</td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td>Sim</td>
+<td>Contato</td>
+<td>Banco de dados</td>
+</tr>
+
+<tr>
+<td>Telefone</td>
+<td>Opcional</td>
+<td>Comunicação</td>
+<td>Banco de dados</td>
+</tr>
+
+<tr>
+<td>IP</td>
+<td>Automático</td>
+<td>Segurança</td>
+<td>Logs</td>
+</tr>
+
+<tr>
+<td>Cookies</td>
+<td>Opcional</td>
+<td>Experiência do usuário</td>
+<td>Navegador</td>
+</tr>
+
+</table>
+
+<h2>Finalidade do Uso</h2>
+<p>Os dados são utilizados para responder contatos e melhorar o site.</p>
+
+<h2>Compartilhamento</h2>
+<p>Não compartilhamos dados com terceiros.</p>
+
+<h2>Direitos do Usuário</h2>
+
+<ul>
+<li>Acessar seus dados</li>
+<li>Corrigir informações</li>
+<li>Solicitar exclusão</li>
+</ul>
+
+<h2>Contato</h2>
+
+<p>Email: contato@carrosbrasil.com</p>
+
+<button class="accept" onclick="aceitarPolitica()">
+Li e aceito a Política
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```
